@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "outDir": "./dist",
+    "rootDir": ".",
+    "noEmit": false
+  },
+  "include": ["server.ts", "src/lib/socket-handler.ts", "src/lib/types.ts", "src/lib/agent-manager.ts"],
+  "exclude": ["node_modules", ".next"]
+}
