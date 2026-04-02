@@ -298,11 +298,11 @@ export class TaskQueueService {
    * Check for stale tasks (claimed but not started in time)
    */
   reclaimStaleTasks(staleThresholdMs: number = 30 * 60 * 1000): number {
-    const claimedTasks = listTasks({ status: 'claimed' })
+    const staleCandidates = listTasks({ status: ['claimed', 'in_progress'] })
     const now = Date.now()
     let reclaimed = 0
 
-    for (const task of claimedTasks) {
+    for (const task of staleCandidates) {
       if (task.claimedAt) {
         const claimAge = now - task.claimedAt.getTime()
         if (claimAge > staleThresholdMs) {
