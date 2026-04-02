@@ -17,8 +17,26 @@ export async function GET(request: NextRequest) {
       ? (statusParam.split(',') as TaskStatus[])
       : undefined
 
-    const orderBy = (searchParams.get('orderBy') || 'created_at') as 'priority' | 'created_at' | 'updated_at'
-    const order = (searchParams.get('order') || 'DESC') as 'ASC' | 'DESC'
+    const validOrderBy = ['priority', 'created_at', 'updated_at'] as const
+    const validOrder = ['ASC', 'DESC'] as const
+    const orderByParam = searchParams.get('orderBy') || 'created_at'
+    const orderParam = searchParams.get('order') || 'DESC'
+
+    if (!validOrderBy.includes(orderByParam as any)) {
+      return NextResponse.json(
+        { error: `Invalid orderBy. Must be one of: ${validOrderBy.join(', ')}` },
+        { status: 400 }
+      )
+    }
+    if (!validOrder.includes(orderParam.toUpperCase() as any)) {
+      return NextResponse.json(
+        { error: `Invalid order. Must be one of: ${validOrder.join(', ')}` },
+        { status: 400 }
+      )
+    }
+
+    const orderBy = orderByParam as 'priority' | 'created_at' | 'updated_at'
+    const order = orderParam.toUpperCase() as 'ASC' | 'DESC'
     const limit = searchParams.get('limit') ? parseInt(searchParams.get('limit')!) : undefined
 
     const tasks = taskDb.listTasks({

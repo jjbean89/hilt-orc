@@ -152,8 +152,10 @@ export function listTasks(options: ListTasksOptions = {}): TaskItem[] {
     params.push(options.claimedBy)
   }
 
-  const orderBy = options.orderBy || 'created_at'
-  const order = options.order || 'DESC'
+  const allowedOrderBy = ['priority', 'created_at', 'updated_at'] as const
+  const allowedOrder = ['ASC', 'DESC'] as const
+  const orderBy = allowedOrderBy.includes(options.orderBy as any) ? options.orderBy! : 'created_at'
+  const order = allowedOrder.includes(options.order as any) ? options.order! : 'DESC'
   sql += ` ORDER BY ${orderBy} ${order}`
 
   if (options.limit) {
