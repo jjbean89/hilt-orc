@@ -100,8 +100,8 @@ const mockRepositories: Repository[] = [
   },
   {
     id: '3',
-    name: 'hilt',
-    full_name: 'user/hilt',
+    name: 'ORC',
+    full_name: 'user/ORC',
     description: 'AI Agent Orchestration Platform',
     connected: false
   }
