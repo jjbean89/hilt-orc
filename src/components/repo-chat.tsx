@@ -11,10 +11,10 @@ interface ChatMessage {
 }
 
 const PLACEHOLDER_PHRASES = [
-  'Build with hilt',
-  'Create with hilt',
-  'Plan with hilt',
-  'Build with hilt'
+  'Build with ORC',
+  'Create with ORC',
+  'Plan with ORC',
+  'Build with ORC'
 ]
 
 function formatTime(dateStr: string): string {
@@ -146,7 +146,7 @@ export const RepoChat: React.FC<RepoChatProps> = ({ repoId }) => {
                   color: message.role === 'user' ? 'var(--accent-blue)' : 'var(--accent-green)'
                 }}
               >
-                {message.role === 'user' ? 'you' : 'hilt'}
+                {message.role === 'user' ? 'you' : 'ORC'}
               </span>
               <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                 {formatTime(message.created_at)}

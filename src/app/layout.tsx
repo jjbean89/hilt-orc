@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'HILT - AI Agent Orchestration',
+  title: 'ORC - AI Agent Orchestration',
   description: 'AI Agent Orchestration Dashboard',
 }
 
